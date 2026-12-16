@@ -19,7 +19,7 @@ MSX2 **드래곤 슬레이어 영웅전설**(ドラゴンスレイヤー英雄�
 2. 같은 폴더에 직접 가지고 계신 **원본 디스크 이미지 4장**(프로그램, 시나리오 1~3)을 넣습니다. 파일 이름은 상관없고, zip으로 묶인 그대로도 됩니다.
 3. 실행합니다. (파이썬 3.8 이상 필요, 추가 라이브러리 없음)
    - 에뮬레이터용 롬: `make_rom.cmd` → `DS6_KOR.rom` (롬 형식 **ASCII16**, 세이브는 FM-PAC SRAM)
-   - MiSTer(MSX 코어)용 VHD: MiSTer 공식 [sdcreate.zip](https://github.com/MiSTer-devel/MSX_MiSTer/raw/master/Utils/sdcreate.zip)을 같은 폴더에 넣고 `make_vhd.cmd` → `DS6_KOR_MiSTer.vhd`
+   - MiSTer(MSX 코어)용 VHD: MiSTer 공식 [sdcreate.zip](https://github.com/MiSTer-devel/MSX-old_MiSTer/raw/master/Utils/sdcreate.zip)을 같은 폴더에 넣고 `make_vhd.cmd` → `DS6_KOR_MiSTer.vhd`
      (예전에 쓰던 VHD를 `user.vhd`로 같은 폴더에 두면 그 안의 세이브를 옮겨 줍니다. MiSTer에서는 OSD Slot2 = MegaRAM ASCII-16K 2MB)
 
 ### 체크섬 확인
