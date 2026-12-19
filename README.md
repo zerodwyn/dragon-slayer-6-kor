@@ -59,7 +59,7 @@ openMSX 메뉴 순서, 명령줄 사용법 등은 압축 파일 안 `사용법.t
 
 | 옛 코어: 고속 / VDP 60 | 새 코어: 원작 / VDP 14 |
 |---|---|
-| ![옛 코어 디버그 화면](images/dbg_mister_old.jpg) | ![새 코어 디버그 화면](images/dbg_mister_new.jpg) |
+| ![옛 코어 디버그 화면](images/dbg_mister_old_screen.jpg) | ![새 코어 디버그 화면](images/dbg_mister_new_screen.jpg) |
 
 - 옛 코어의 VDP는 순정의 약 4.6배 빠릅니다. 새 코어는 순정과 같습니다.
 - CPU 8.74MHz는 Z80 기준으로 바꾼 값입니다(패치가 켜는 8.06MHz에 명령마다 붙는 대기가 없어 높게 나옴). 새 코어도 CPU 속도는 옛 코어와 같습니다.
