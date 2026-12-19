@@ -41,6 +41,7 @@ openMSX 메뉴 순서, 명령줄 사용법 등은 압축 파일 안 `사용법.t
 | 받는 곳 | [MSX-old_MiSTer](https://github.com/MiSTer-devel/MSX-old_MiSTer) (보관 저장소) `_releases/MSX_20260603.rbf` | [MSX_MiSTer](https://github.com/MiSTer-devel/MSX_MiSTer) (업데이트로 받는 코어) |
 | VHD 넣는 폴더 | `games/MSX` | `games/MSX1` |
 | 구동 순서 | VHD 마운트 + Slot2 = MegaRAM ASCII-16K 2MB → 리셋 | Load ROM PACK → 1chipMSX 팩, Load SD card → VHD → 리셋 |
+| 세이브 기록(저장 뒤 리셋) | OSD(F12) **「Reset」** 또는 MiSTer **USER 버튼**(짧게) | OSD(F12) **「Reset and close OSD」** (USER 버튼은 안 됨: 메모리가 지워져 세이브가 기록되지 않음) |
 | 고속 VDP | **됨** | 안 됨 (코어에 아직 구현되지 않음) |
 | 이 패치의 화면 | **고속 모드** (캐릭터 이동과 화면 스크롤 모두 부드러움) | 일반 모드 (CPU는 빠르지만 화면은 순정 MSX2 수준) |
 
@@ -71,14 +72,16 @@ openMSX 메뉴 순서, 명령줄 사용법 등은 압축 파일 안 `사용법.t
 1. [MSX-old_MiSTer](https://github.com/MiSTer-devel/MSX-old_MiSTer)의 `_releases/MSX_20260603.rbf`를 SD 카드 `_Computer` 폴더에 넣습니다.
 2. `DS6_KOR_MiSTer.vhd`를 SD 카드 `games/MSX/`에 복사합니다.
 3. 옛 MSX 코어를 켜고 OSD(F12)에서 VHD 마운트 = `DS6_KOR_MiSTer.vhd`, **Slot2 = MegaRAM ASCII-16K 2MB**로 두고 리셋합니다.
-4. 저장: 게임에서 「기타 → SAVE」 → 저장 매체 「디스크」로 저장한 뒤 **한 번 리셋**하면 「Writing save to DS6SAVE.DAT ...」가 나오며 VHD에 기록됩니다.
+4. 저장: 게임에서 「기타 → SAVE」 → 저장 매체 「디스크」로 저장한 뒤, **OSD(F12) 「Reset」 또는 MiSTer USER 버튼(짧게)**으로 리셋하면 「Writing save to DS6SAVE.DAT ...」가 나오며 VHD에 기록됩니다. (USER 버튼을 1.5초 넘게 누르면 메모리가 지워져 기록되지 않습니다)
 
 ### 새 MSX 코어
 
 1. 새 코어 안내(update_msx_packs)대로 기종 팩을 만듭니다.
 2. `DS6_KOR_MiSTer.vhd`를 SD 카드 `games/MSX1/`에 복사합니다.
 3. OSD(F12) → **Load ROM PACK** → `1chipMSX.msx`, **Load SD card** → `DS6_KOR_MiSTer.vhd` → 리셋.
-4. Slot1·Slot2는 비워 둬도 게임과 세이브 불러오기가 됩니다(실기 확인). 저장 방법은 옛 코어와 같습니다.
+4. Slot1·Slot2는 비워 둬도 게임과 세이브 불러오기가 됩니다(실기 확인).
+5. 저장: 게임에서 「기타 → SAVE」 → 저장 매체 「디스크」로 저장한 뒤, **OSD(F12) → 「Reset and close OSD」**로 리셋하면 VHD에 기록됩니다(실기 확인).
+   **MiSTer USER 버튼으로 리셋하면 안 됩니다.** 새 코어의 USER 버튼은 메모리를 처음 켠 상태로 다시 채우는 리셋이라, 기록하려던 세이브가 사라집니다.
 
 일반 MSX2·turbo R 기종 팩에 `DS6_KOR.rom`을 직접 꽂는 방법은 코어의 매퍼 목록에 이 롬이 없어 「Not find CRC32 in DB」로 켜지지 않습니다.
 
